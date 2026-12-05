@@ -3,11 +3,13 @@
 > **Projet de Deep Learning – Master 2 Data Science (Université Paris-Saclay / Évry)**  
 > **Auteurs :** Timoté RICHARD, Henri BELLAMY, Philippe HUYNH, Ziad ABAHAMOU
 
+> Ce projet utilise le gestionnaire de paquets et de projets Python **uv**.
+
 ---
 
 ## 🎯 1. Objectif du Projet
 
-L'objectif de ce projet est d'implémenter, d'analyser et d'évaluer de bout en bout l'algorithme **FixMatch** (*Sohn et al., NeurIPS 2020*), une méthode de référence en **apprentissage semi-supervisé (Semi-Supervised Learning - SSL)**.
+L'objectif de ce projet est d'implémenter, d'analyser et d'évaluer l'algorithme **FixMatch** (*Sohn et al., NeurIPS 2020*), une méthode de référence en **apprentissage semi-supervisé (Semi-Supervised Learning - SSL)**.
 
 Dans de nombreux cas d'usage réels, l'acquisition de données brutes est peu coûteuse, mais leur annotation manuelle est longue et onéreuse. Ce projet vise à démontrer comment un réseau de neurones profond peut atteindre des performances élevées en exploitant un **très faible volume de données étiquetées** (ex. : seulement 100 images étiquetées sur les 60 000 de MNIST, ou 250 sur les 50 000 de CIFAR-10) couplé à une grande quantité de données non étiquetées.
 
@@ -61,12 +63,9 @@ fixmatch-pytorch/
 │   ├── Fixmatch_MNIST.ipynb            # Implémentation et résultats complets sur MNIST (100 labels)
 │   └── Fixmatch_CIFAR10.ipynb          # Implémentation et résultats complets sur CIFAR-10 (250 labels)
 │
-├── models/                             # Sauvegardes des poids entraînés (.pth) (optionnel)
-│   └── fixmatch_best.pth
-│
-├── .venv/                              # Environnement virtuel Python (non versionné)
-├── requirements.txt                    # Dépendances logicielles du projet
-└── README.md                           # Documentation générale du projet
+├── pyproject.toml
+├── uv.lock
+└── README.md
 ```
 
 ---
@@ -92,7 +91,7 @@ Les expériences ont été menées sur **1024 époques** avec un seuil de confia
 
 ### 1. Cloner le dépôt et activer l'environnement virtuel
 ```bash
-git clone <url-du-depot>
+git clone https://github.com/TimoteRichard/project_dl_fixmatch.git
 cd fixmatch-pytorch
 
 # Création et activation de l'environnement virtuel (macOS / Linux)
